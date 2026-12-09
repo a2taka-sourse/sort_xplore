@@ -1,0 +1,15 @@
+name = "sort_xplore_verify"
+version = "0.1.0"
+defaultTargets = ["BurntPancake", "AisleTransition", "BundleScan", "Breakpoints"]
+
+[[lean_lib]]
+name = "BurntPancake"
+
+[[lean_lib]]
+name = "AisleTransition"
+
+[[lean_lib]]
+name = "BundleScan"
+
+[[lean_lib]]
+name = "Breakpoints"

@@ -1,0 +1,13 @@
+[package]
+name = "sort_xplore"
+version = "2.0.0-alpha.1"
+edition = "2021"
+description = "Joint Routing x Bundle-Sorting optimization engine (Ratliff-Rosenthal DP + Burnt Pancake solver + Lean 4 certificate emitter)"
+
+[lib]
+name = "sort_xplore"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sort_xplore"
+path = "src/main.rs"

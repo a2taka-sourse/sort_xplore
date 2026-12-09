@@ -1,0 +1,8 @@
+/target/
+verify/.lake/
+results/*.csv
+results/*.log
+.venv/
+**/__pycache__/
+*.so
+*.pyd
