@@ -1,5 +1,5 @@
 //! Full n=10 Exact Distance Table (3,715,891,200 states) + Exact Statistics + n=13, 14 IDA* Benchmark.
-//! Designed for aibox (4 cores, 71 GiB free RAM).
+//! Designed for 12-core workstation (4 cores, 71 GiB free RAM).
 
 use sort_xplore::bp::*;
 use std::fs::{self, File};
@@ -68,7 +68,7 @@ fn main() {
     }
 
     let mut report = String::new();
-    report.push_str("# Burnt Pancake n=10 Exact Table & n=13, 14 IDA* Study (aibox)\n\n");
+    report.push_str("# Burnt Pancake n=10 Exact Table & n=13, 14 IDA* Study (workstation)\n\n");
     report.push_str(&format!("- Total states: `{}`\n", t10.dist.len()));
     report.push_str(&format!("- Table(10) build/load time (4 threads): `{:.1}s`\n", t10_sec));
     report.push_str(&format!("- Exact diameter `D(10)`: `{max_d}`\n"));

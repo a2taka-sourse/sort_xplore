@@ -1,5 +1,5 @@
 """
-30-second watchdog orchestrator on aibox (until Friday 2026-12-11 10:00 JST).
+30-second watchdog orchestrator on local workstation (until Friday 2026-12-11 10:00 JST).
 
 Safety: NEVER touches bg_pancake_table10 or any non-sortnet tmux session.
   Only sessions in MANAGED may be killed (see safe_kill); bg_pancake_table10 is only observed.
@@ -27,7 +27,7 @@ SN_DIR = os.path.join(HOME, "sortnet-puncture")
 PK_DIR = os.path.join(HOME, "pancake-hunt")
 SN_HITS = os.path.join(SN_DIR, "hits")
 PK_HITS = os.path.join(PK_DIR, "hits")
-LOG_DIR = os.path.join(HOME, "aibox_bg_logs")
+LOG_DIR = os.path.join(HOME, "sortnet_bg_logs")
 os.makedirs(LOG_DIR, exist_ok=True)
 
 POLL_SEC = 30

@@ -1,4 +1,4 @@
-# Burnt Pancake n=10 Exact Table & n=13, 14 IDA* Study (aibox)
+# Burnt Pancake n=10 Exact Table & n=13, 14 IDA* Study (workstation)
 
 - Total states: `3715891200`
 - Table(10) build/load time (4 threads): `2303.2s`

@@ -1,4 +1,4 @@
-//! 4-core Burnt Pancake Exception Hunter for aibox (n = 18, 19, 23, 26).
+//! 4-core Burnt Pancake Exception Hunter for 12-core workstation (n = 18, 19, 23, 26).
 //! Uses sort_xplore::bp (Table(9) + H2 inverse-permutation lower bound + 2-ply lookahead).
 //! Any stack whose admissible lower bound exceeds known ub(-I_n) is an instant proven exception.
 
@@ -196,7 +196,7 @@ fn main() {
 
     let t0 = Instant::now();
     let _ = fs::create_dir_all("hits");
-    println!("[pancake] loading/building Table(9) on aibox...");
+    println!("[pancake] loading/building Table(9) on local workstation...");
     let t9 = Arc::new(Table::load_or_build(9, "data_cache", 4));
     println!("[pancake] Table(9) ready in {:.1}s", t0.elapsed().as_secs_f64());
 

@@ -3,7 +3,7 @@
 **Combinatorial optimization, exact search, and Lean 4 formal-verification repository** spanning three pillars:
 
 1. **Joint Routing × Bundle-Sorting (`src/route.rs`, `src/joint.rs`, `src/bundle.rs`)**: Exact linear-time Ratliff–Rosenthal (1983) Steiner TSP DP + bundle-order co-optimization.
-2. **Burnt Pancake Exact Tables & Constructions (`src/bp.rs`, `src/pierre.rs`, `examples/aibox_table10_study.rs`)**: Full $n=10$ exact distance table ($3,715,891,200$ states), $n=13$ IDA\* speedup benchmarks, and Pierre patchwork witnesses up to $n=5000$ with Lean 4 verification.
+2. **Burnt Pancake Exact Tables & Constructions (`src/bp.rs`, `src/pierre.rs`, `examples/table10_study.rs`)**: Full $n=10$ exact distance table ($3,715,891,200$ states), $n=13$ IDA\* speedup benchmarks, and Pierre patchwork witnesses up to $n=5000$ with Lean 4 verification.
 3. **Sorting Networks SAT & Bit-Parallel Toolkit (`sortnet_puncture/`)**: C AVX2 bit-parallel verifier + CaDiCaL 1.9.5 CEGAR/df-pn/Pareto engines for $S(17) \le 70$, $D(18) = 10$, and $n = 21\text{--}64$ Pareto gaps, with Lean 4 `bv_decide` certificate emission.
 
 Evolved from a high-school classroom handout-distribution prototype (`legacy_django/`).
@@ -15,8 +15,8 @@ Evolved from a high-school classroom handout-distribution prototype (`legacy_dja
 | Area | Key Implementation | Verified Result |
 |---|---|---|
 | **Routing (`xplore`)** | `src/route.rs`, `src/joint.rs`, `verify/AisleTransition.lean`, `verify/BundleScan.lean` | Exact Ratliff–Rosenthal DP path reconstruction matched Held–Karp TSP on **6,000** random instances; `flips_depend_only_on_set` proved in Lean 4 (standard axioms only). |
-| **Burnt Pancake $n=10$** | `examples/aibox_table10_study.rs`, `results/table10_report.md` | Full **3,715,891,200**-state exact table built in **2,303.2s** (4 threads): exact diameter $D(10)=18$ with **1** unique diameter state `[-1, -2, ..., -10]` (`d=17`: 523 states; `d=16`: 179,828 states). |
-| **Burnt Pancake $n=13$ IDA\*** | `examples/aibox_table10_study.rs`, `results/table10_report.md` | `H2(Table(10))` vs `H2(Table(9))` across 16 instances (incl. $-I_{13}$): nodes `1.573B → 59.07M` (**26.6× reduction**), runtime `4486.1s → 115.6s` (**38.8× speedup**; **40.1×** on $-I_{13}$ `4598.0s → 114.7s`). |
+| **Burnt Pancake $n=10$** | `examples/table10_study.rs`, `results/table10_report.md` | Full **3,715,891,200**-state exact table built in **2,303.2s** (4 threads): exact diameter $D(10)=18$ with **1** unique diameter state `[-1, -2, ..., -10]` (`d=17`: 523 states; `d=16`: 179,828 states). |
+| **Burnt Pancake $n=13$ IDA\*** | `examples/table10_study.rs`, `results/table10_report.md` | `H2(Table(10))` vs `H2(Table(9))` across 16 instances (incl. $-I_{13}$): nodes `1.573B → 59.07M` (**26.6× reduction**), runtime `4486.1s → 115.6s` (**38.8× speedup**; **40.1×** on $-I_{13}$ `4598.0s → 114.7s`). |
 | **Pierre Even-$n$ Witness** | `src/pierre.rs`, `verify/BurntPancake.lean` | $\frac{3}{2}n+1$ upper-bound witnesses generated and verified in Rust for all **2,488** even $n \in [26, 5000]$; Lean 4 `decide` up to $n=200$ (`native_decide` up to $n=2000$). |
 | **Sorting Networks $D(18)=10$** | `sortnet_puncture/sortnet_depth_c_hybrid.py` | Codish back-end theorems (Lemma 3, Corollary 2, $\sigma_3$) + exact windowed SAT (~13–15× fewer clauses) + `uint32` vector-space incremental prefix generation (initial 6-layer build `50.85s → 0.93s`, ~20 probes/s; >300,000 6-layer prefixes refuted, no depth-10 network found yet). |
 | **Sorting Networks Pareto & $S(17)$** | `sortnet_puncture/sortnet_pareto_large.py`, `sortnet_puncture.py`, `fast_bitverify.c/.py` | C AVX2 bit-parallel verifier (`libfastbit.so`), `touched[s][w]` frame compression, monotone `dep_ge` depth constraints, full Dobbelaere frontier nondomination check, Fixed-Size-70 Defect-Descent tunneling, and Lean 4 `bv_decide` certificates (`cert_n9.lean`, `cert_n10.lean`, `cert_n12_d8.lean`). |
@@ -38,7 +38,7 @@ cargo run --release -- compare
 cargo run --release -- pancake 6
 
 # Run Table(10) study (requires ~70+ GiB RAM for full Table(10))
-cargo run --release --example aibox_table10_study
+cargo run --release --example table10_study
 ```
 
 ### 2. Lean 4 Verification (`verify/`)
@@ -72,10 +72,10 @@ python sortnet_pareto_large.py --targets-dir targets_33_64 --targets N21L100D12 
 ## Directory Layout
 
 - `src/` — Rust core (`grid.rs`, `route.rs`, `bundle.rs`, `joint.rs`, `bp.rs`, `pierre.rs`, `main.rs`)
-- `examples/` — Standalone Rust experiments (`aibox_table10_study.rs`, `aibox_exception_hunt.rs`, `pierre_scan.rs`, `exp*.rs`)
+- `examples/` — Standalone Rust experiments (`table10_study.rs`, `exception_hunt.rs`, `pierre_scan.rs`, `exp*.rs`)
 - `results/` — Experiment reports (`table10_report.md`, `exp*.md`, `strategy_progress.md`)
 - `verify/` — Zero-dependency Lean 4 proof modules (`BurntPancake.lean`, `Breakpoints.lean`, `AisleTransition.lean`, `BundleScan.lean`)
-- `sortnet_puncture/` — Sorting Networks SAT/bit-parallel toolkit (`fast_bitverify.c/.py`, `sortnet_pareto_large.py`, `sortnet_depth_c_hybrid.py`, `sortnet_puncture.py`, `aibox_orchestrator.py`, `cert_*.lean`, `target_*.txt`)
+- `sortnet_puncture/` — Sorting Networks SAT/bit-parallel toolkit (`fast_bitverify.c/.py`, `sortnet_pareto_large.py`, `sortnet_depth_c_hybrid.py`, `sortnet_puncture.py`, `orchestrator.py`, `cert_*.lean`, `target_*.txt`)
 - `demo/` — Python visualization scripts
 - `legacy_django/` — Original 5-commit high-school Django prototype preserved intact
 
